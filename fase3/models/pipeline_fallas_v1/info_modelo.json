@@ -1,0 +1,43 @@
+{
+  "version": "v1",
+  "fecha_entrenamiento": "2026-11-28T22:53:52",
+  "spark": "4.0.1",
+  "dataset": "ventanas de 5 min por sensor, días 2026-01-12 a 2026-01-17 (Sitio 3)",
+  "columnas_entrada": [
+    "z_prom",
+    "desv_z",
+    "rango_z",
+    "delta_z",
+    "frac_confiable",
+    "n_lecturas",
+    "delta_faltante",
+    "hora_sin",
+    "hora_cos",
+    "variable",
+    "entidad_tipo",
+    "peor_calidad",
+    "alimentador_id"
+  ],
+  "columna_objetivo": "etiqueta",
+  "umbral": 0.8,
+  "criterio_umbral": "máximo F1 de la clase FALLA en validación (15 % de train)",
+  "mejores_hiperparametros": {
+    "maxDepth": 15,
+    "numTrees": 50
+  },
+  "metricas_test": {
+    "exactitud": 0.9908,
+    "precision": 0.4042,
+    "recall": 0.7173,
+    "f1": 0.5171,
+    "roc_auc": 0.9849,
+    "pr_auc": 0.4117
+  },
+  "matriz_confusion_test": {
+    "TP": 553,
+    "TN": 110871,
+    "FP": 815,
+    "FN": 218
+  },
+  "prevalencia_test": 0.0069
+}

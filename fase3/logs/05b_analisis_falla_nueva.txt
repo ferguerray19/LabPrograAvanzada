@@ -1,0 +1,65 @@
+﻿Ventanas con falla el 18-01 por sensor:
+entidad_id      variable  ventanas               desde               hasta    z_prom   desv_z  n_lecturas  prob_max  prob_media
+  reefer_3  compresor_on         1 2026-01-18 00:00:00 2026-01-18 00:00:00 -0.487642 0.000000         5.0  0.416248    0.416248
+  reefer_3   potencia_kw         1 2026-01-18 00:00:00 2026-01-18 00:00:00 -0.487642 0.000000         5.0  0.433898    0.433898
+  reefer_3 temperatura_c         1 2026-01-18 00:00:00 2026-01-18 00:00:00 -0.208119 0.291326         5.0  0.631768    0.631768
+ reefer_36  compresor_on        23 2026-01-18 11:50:00 2026-01-18 13:40:00  2.024816 0.000000         5.0  0.074809    0.067089
+ reefer_36   potencia_kw        23 2026-01-18 11:50:00 2026-01-18 13:40:00 -0.674997 0.065431         5.0  0.109891    0.087794
+ reefer_36 temperatura_c        23 2026-01-18 11:50:00 2026-01-18 13:40:00  4.026228 0.472414         5.0  0.190155    0.109852
+
+Probabilidad de falla: ventanas con falla vs normales
+            count      mean       std       min       25%       50%       75%       max
+etiqueta                                                                               
+0         92376.0  0.161651  0.154595  0.001304  0.048173  0.074025  0.274665  0.872637
+1            72.0  0.105151  0.091129  0.014603  0.065773  0.083320  0.109891  0.631768
+
+Falsas alarmas por sensor:
+entidad_id      variable  ventanas    z_prom     prob
+ reefer_50  compresor_on         9 -0.516737 0.838945
+ reefer_50   potencia_kw        11 -0.514247 0.868564
+ reefer_51  compresor_on         8 -0.495627 0.839339
+ reefer_51 temperatura_c         2  1.380077 0.808344
+ reefer_52  compresor_on         9 -0.501417 0.838945
+ reefer_52 temperatura_c         2  0.387517 0.811870
+ reefer_53  compresor_on        13 -0.460724 0.831877
+ reefer_53 temperatura_c         2  0.749374 0.804465
+ reefer_54  compresor_on        13 -0.467171 0.830291
+ reefer_54 temperatura_c         5  0.765354 0.810051
+ reefer_55  compresor_on        10 -0.490368 0.832005
+ reefer_55 temperatura_c         1  1.415604 0.803686
+ reefer_56  compresor_on        12 -0.483274 0.831973
+ reefer_56 temperatura_c         3  1.062725 0.810557
+ reefer_57  compresor_on        13 -0.313858 0.831124
+ reefer_57 temperatura_c         3  0.663885 0.803204
+ reefer_58  compresor_on        10 -0.490731 0.832426
+ reefer_58 temperatura_c         5  0.560215 0.812000
+ reefer_59  compresor_on         9 -0.470293 0.832830
+ reefer_59 temperatura_c         1  0.403371 0.800649
+ reefer_60  compresor_on        10 -0.475606 0.832864
+ reefer_61  compresor_on        13 -0.484731 0.832065
+ reefer_61 temperatura_c         1  1.258686 0.818502
+ reefer_62  compresor_on         9 -0.462937 0.831044
+ reefer_62 temperatura_c         3  0.656393 0.813109
+ reefer_63  compresor_on         6 -0.483638 0.832522
+ reefer_64  compresor_on         7 -0.490731 0.839576
+ reefer_64 temperatura_c         1  1.358974 0.810895
+ reefer_65  compresor_on        12 -0.484185 0.832296
+ reefer_65 temperatura_c         2  0.756773 0.806409
+ reefer_66  compresor_on        12 -0.323496 0.838448
+ reefer_66 temperatura_c         1  0.662227 0.810777
+ reefer_67  compresor_on        14 -0.341317 0.831270
+ reefer_67 temperatura_c         4  0.728455 0.810019
+ reefer_68  compresor_on        12 -0.493090 0.838717
+ reefer_68 temperatura_c         4  0.521811 0.804528
+ reefer_69  compresor_on        10 -0.481634 0.832864
+ reefer_69 temperatura_c         3  0.598709 0.812380
+ reefer_70  compresor_on        11 -0.486733 0.832217
+ reefer_70 temperatura_c         3  0.810576 0.805911
+ reefer_71  compresor_on         9 -0.464411 0.831274
+ reefer_71 temperatura_c         2  1.040801 0.807180
+ reefer_72  compresor_on         9 -0.472860 0.832867
+ reefer_72 temperatura_c         2  1.108082 0.805754
+ reefer_73  compresor_on         9 -0.466252 0.831274
+ reefer_73 temperatura_c         1  1.375381 0.824037
+ reefer_74  compresor_on        12 -0.466987 0.830518
+ reefer_74 temperatura_c         1  1.612368 0.816261

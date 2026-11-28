@@ -1,0 +1,5 @@
+﻿Lecturas de la Fase 2: 6,395,323
+Series con línea base (solo días < 2026-01-18): 328
+Ventanas: 654,789 | entrenamiento: 562,341 (3,839 con falla) | nuevas: 92,448 (72 con falla)
+Nulos estadísticos (los imputa el Pipeline): {'z_prom': 2868, 'desv_z': 2848, 'rango_z': 2868, 'delta_z': 3194}
+[resultados] /data/resultados/00_preparacion.json

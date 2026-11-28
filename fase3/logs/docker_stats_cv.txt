@@ -1,0 +1,3 @@
+﻿spark-master 1.16GiB / 3GiB 1.40%
+spark-worker-1 1.457GiB / 3GiB 210.45%
+spark-worker-2 1.456GiB / 3GiB 178.71%

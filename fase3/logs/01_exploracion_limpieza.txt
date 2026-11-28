@@ -1,0 +1,96 @@
+﻿=== 1. Esquema y tamaño ===
+root
+ |-- entidad_id: string (nullable = true)
+ |-- entidad_tipo: string (nullable = true)
+ |-- alimentador_id: string (nullable = true)
+ |-- variable: string (nullable = true)
+ |-- ventana_inicio: timestamp (nullable = true)
+ |-- n_lecturas: long (nullable = true)
+ |-- z_prom: double (nullable = true)
+ |-- desv_z: double (nullable = true)
+ |-- rango_z: double (nullable = true)
+ |-- delta_z: double (nullable = true)
+ |-- frac_confiable: double (nullable = true)
+ |-- hora_sin: double (nullable = true)
+ |-- hora_cos: double (nullable = true)
+ |-- delta_faltante: double (nullable = true)
+ |-- peor_calidad: string (nullable = true)
+ |-- etiqueta: integer (nullable = true)
+ |-- fecha: date (nullable = true)
+Filas: 562,341
+=== 2. Nulos por columna (una sola pasada) ===
+  entidad_id                   0 (0.00%)
+  entidad_tipo                 0 (0.00%)
+  alimentador_id               0 (0.00%)
+  variable                     0 (0.00%)
+  ventana_inicio               0 (0.00%)
+  n_lecturas                   0 (0.00%)
+  z_prom                   2,868 (0.51%)
+  desv_z                   2,848 (0.51%)
+  rango_z                  2,868 (0.51%)
+  delta_z                  3,194 (0.57%)
+  frac_confiable               0 (0.00%)
+  hora_sin                     0 (0.00%)
+  hora_cos                     0 (0.00%)
+  delta_faltante               0 (0.00%)
+  peor_calidad                 0 (0.00%)
+  etiqueta                     0 (0.00%)
+  fecha                        0 (0.00%)
+=== 3. Limpieza determinista ===
+Filas tras limpiar: 562,341 (eliminadas: 0)
+=== 4. Balance de clases ===
++-----+------+
+|label| count|
++-----+------+
+|  0.0|558502|
+|  1.0|  3839|
++-----+------+
+Prevalencia de FALLA: 0.68% (= línea base del PR-AUC)
+Fallas por tipo de equipo:
++------------+--------+------+
+|entidad_tipo|ventanas|fallas|
++------------+--------+------+
+|      reefer|  518400|  2382|
+|        faja|    8640|  1425|
+| alimentador|   13824|    32|
+|     bascula|    3624|     0|
+|        grua|    5757|     0|
+|   operacion|    1728|     0|
+|       buque|    1728|     0|
+|    ambiente|    8640|     0|
++------------+--------+------+
+=== 5. Resumen estadístico ===
++-------+--------------------+------------------+------------------+--------------------+-------------------+-----------------+-------------------+--------------------+--------------------+
+|summary|              z_prom|            desv_z|           rango_z|             delta_z|     frac_confiable|       n_lecturas|     delta_faltante|            hora_sin|            hora_cos|
++-------+--------------------+------------------+------------------+--------------------+-------------------+-----------------+-------------------+--------------------+--------------------+
+|   mean|6.144149940133382E-4|0.2882537443408532|0.6542117897793813|-1.04186252203416...| 0.9979617349615267|9.795268351409554|0.00567982772019113|0.001088486455620...|3.944120272348592...|
+| stddev|  0.8927803360655219| 0.414268111758854|0.8986136855089523|   0.842298995597445|0.04509326798859382|36.67277033279173|0.07515036473787963|  0.7072257716922098|  0.7069880803605987|
+|    min| -10.807303665053038|               0.0|               0.0|  -6.569343501552489|                0.0|              1.0|                0.0|                -1.0|                -1.0|
+|    50%|-0.46183118993952454|               0.0|               0.0|                 0.0|                1.0|              5.0|                0.0|1.224646799147353...|6.123233995736766...|
+|    max|   8.883656604488655| 5.996962706333788|10.948905835920815|    8.80674584010224|                1.0|            300.0|                1.0|                 1.0|                 1.0|
++-------+--------------------+------------------+------------------+--------------------+-------------------+-----------------+-------------------+--------------------+--------------------+
+=== 6. Outliers por regla IQR (se REPORTAN, no se borran) ===
+  z_prom             rango [    -1.97,      1.99]  fuera:  37,019  % falla entre ellos:  1.71% (global 0.68%)
+  desv_z             rango [    -0.70,      1.16]  fuera:  39,107  % falla entre ellos:  0.21% (global 0.68%)
+  rango_z            rango [    -1.82,      3.04]  fuera:   2,417  % falla entre ellos:  0.12% (global 0.68%)
+  delta_z            rango [    -0.36,      0.61]  fuera: 174,815  % falla entre ellos:  0.25% (global 0.68%)
+  frac_confiable     rango [     1.00,      1.00]  fuera:   1,147  % falla entre ellos: 17.09% (global 0.68%)
+  n_lecturas         rango [     5.00,      5.00]  fuera:  16,252  % falla entre ellos:  8.77% (global 0.68%)
+  delta_faltante     rango [     0.00,      0.00]  fuera:   3,194  % falla entre ellos:  0.00% (global 0.68%)
+  hora_sin           rango [    -2.81,      2.79]  fuera:       0  % falla entre ellos:  0.00% (global 0.68%)
+  hora_cos           rango [    -2.81,      2.79]  fuera:       0  % falla entre ellos:  0.00% (global 0.68%)
+=== 7. Correlación entre columnas numéricas (matriz NumPy) ===
+['z_prom', 'desv_z', 'rango_z', 'delta_z', 'frac_confiable', 'n_lecturas', 'delta_faltante', 'hora_sin', 'hora_cos']
+[[ 1.    0.27  0.25  0.47 -0.03  0.     nan -0.05 -0.05]
+ [ 0.27  1.    0.98 -0.02 -0.   -0.08   nan -0.02 -0.02]
+ [ 0.25  0.98  1.   -0.03 -0.   -0.07   nan -0.02 -0.02]
+ [ 0.47 -0.02 -0.03  1.   -0.    0.     nan  0.   -0.  ]
+ [-0.03 -0.   -0.   -0.    1.    0.     nan -0.01 -0.01]
+ [ 0.   -0.08 -0.07  0.    0.    1.     nan  0.    0.  ]
+ [  nan   nan   nan   nan   nan   nan  1.     nan   nan]
+ [-0.05 -0.02 -0.02  0.   -0.01  0.     nan  1.   -0.  ]
+ [-0.05 -0.02 -0.02 -0.   -0.01  0.     nan -0.    1.  ]]
+=== 8. Guardar dataset limpio ===
+Guardado en /data/processed/dataset_limpio.parquet
+[resultados] /data/resultados/01_limpieza.json
+== 01_exploracion_limpieza terminado en 71 s ==

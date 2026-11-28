@@ -1,0 +1,14 @@
+﻿Referencia: /data/processed/dataset_limpio.parquet
+Actual:     /data/raw/nuevos_eventos.parquet 
+  columna             media ref  media act      PSI  estado
+  z_prom                  0.001     -0.015   0.0024  ESTABLE
+  desv_z                  0.288      0.281   0.0002  ESTABLE
+  rango_z                 0.654      0.632   0.0005  ESTABLE
+  delta_z                -0.000     -0.000   0.0007  ESTABLE
+  frac_confiable          0.998      1.000   0.0059  ESTABLE
+  n_lecturas              9.795      9.595   0.0193  ESTABLE
+  delta_faltante          0.006      0.000   0.0000  ESTABLE
+  hora_sin                0.001      0.000   0.0000  ESTABLE
+  hora_cos                0.000     -0.000   0.0000  ESTABLE
+[resultados] /data/resultados/06_drift.json
+== 06_monitoreo_drift terminado en 40 s ==

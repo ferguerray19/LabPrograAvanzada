@@ -1,0 +1,51 @@
+﻿=== 1. PCA: varianza explicada ===
+  PC1: 42.49%   acumulada 42.49%
+  PC2: 27.75%   acumulada 70.24%
+  PC3: 19.97%   acumulada 90.21%
+  PC4:  9.43%   acumulada 99.64%
+  PC5:  0.36%   acumulada 100.00%
+Cargas (peso de cada columna en cada componente):
+  z_prom             [-0.36  0.59 -0.  ]
+  desv_z             [-0.66 -0.23 -0.03]
+  rango_z            [-0.65 -0.24 -0.03]
+  delta_z            [-0.12  0.74  0.02]
+  frac_confiable     [-0.03 -0.02  1.  ]
+=== 2. K-Means: barrido de K (codo + Silhouette) ===
+  K=2  WCSS=   1,690,406.7  Silhouette=0.5482
+  K=3  WCSS=   1,264,717.7  Silhouette=0.5599
+  K=4  WCSS=   1,113,124.3  Silhouette=0.6001
+  K=5  WCSS=   1,008,453.5  Silhouette=0.4678
+  K=6  WCSS=     362,305.9  Silhouette=0.7244
+  K=7  WCSS=     268,356.8  Silhouette=0.7416
+  K=8  WCSS=     232,433.0  Silhouette=0.7273
+K elegido = 7 | tamaños = [39850, 274062, 29780, 41063, 121822, 1146, 54618]
+=== 3. ¿Qué régimen representa cada cluster? (promedios de las columnas) ===
++-------+--------+------+------+-------+-------+--------------+----------+
+|cluster|lecturas|z_prom|desv_z|rango_z|delta_z|frac_confiable|tasa_falla|
++-------+--------+------+------+-------+-------+--------------+----------+
+|      0|   39850|  2.08| 0.016|  0.037|  1.324|           1.0|    0.0143|
+|      1|  274062|-0.456| 0.014|  0.032| -0.028|           1.0|    0.0069|
+|      2|   29780|  1.21| 1.242|  2.539|  1.032|           1.0|    0.0062|
+|      3|   41063| 0.235|  1.16|  2.545| -0.922|           1.0|    0.0014|
+|      4|  121822| 0.344| 0.459|  1.117|  0.294|           1.0|    0.0067|
+|      5|    1146| 1.559| 0.308|  0.743|  0.032|           0.0|    0.1702|
+|      6|   54618|-0.849|   0.3|  0.724|  -1.35|           1.0|    0.0021|
++-------+--------+------+------+-------+-------+--------------+----------+
+  cluster 0: salto hacia arriba (queda sobre su nivel habitual) tipo dominante: reefer       tasa de falla 1.43%
+  cluster 1: reposo / señal estable             tipo dominante: reefer       tasa de falla 0.69%
+  cluster 2: oscilando dentro de la ventana, subiendo tipo dominante: reefer       tasa de falla 0.62%
+  cluster 3: oscilando dentro de la ventana, bajando tipo dominante: reefer       tasa de falla 0.14%
+  cluster 4: operación normal con variación moderada tipo dominante: reefer       tasa de falla 0.67%
+  cluster 5: sensor degradado (lecturas no confiables) tipo dominante: bascula      tasa de falla 17.02%
+  cluster 6: descenso respecto de la ventana anterior tipo dominante: reefer       tasa de falla 0.21%
+=== 4. Anomalías: distancia de cada lectura a SU centroide ===
+¿Las anomalías coinciden con fallas reales?
++--------+--------+-------------+----------+
+|anomalia|lecturas|fallas_reales|tasa_falla|
++--------+--------+-------------+----------+
+|       0|  556674|         3292|    0.0059|
+|       1|    5667|          547|    0.0965|
++--------+--------+-------------+----------+
+Anomalías guardadas en /data/predictions/anomalias.parquet
+[resultados] /data/resultados/04_no_supervisado.json
+== 04_no_supervisado terminado en 114 s ==

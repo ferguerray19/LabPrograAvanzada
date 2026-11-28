@@ -1,0 +1,36 @@
+﻿Etapas cargadas: ['ImputerModel', 'VectorAssembler', 'StandardScalerModel', 'StringIndexerModel', 'OneHotEncoderModel', 'StringIndexerModel', 'OneHotEncoderModel', 'StringIndexerModel', 'OneHotEncoderModel', 'StringIndexerModel', 'OneHotEncoderModel', 'VectorAssembler', 'RandomForestClassificationModel']
+Umbral de la versión v1: 0.8
+Lecturas puntuadas: 92,448 | alertas de falla: 324 (0.35%)
++----------+-------------------+-----------+------------+------------------+------+
+|entidad_id|ventana_inicio     |variable   |entidad_tipo|prob_falla        |alerta|
++----------+-------------------+-----------+------------+------------------+------+
+|reefer_50 |2026-01-18 07:45:00|potencia_kw|reefer      |0.872637387603023 |1.0   |
+|reefer_50 |2026-01-18 07:40:00|potencia_kw|reefer      |0.872637387603023 |1.0   |
+|reefer_50 |2026-01-18 08:25:00|potencia_kw|reefer      |0.872637387603023 |1.0   |
+|reefer_50 |2026-01-18 07:55:00|potencia_kw|reefer      |0.872637387603023 |1.0   |
+|reefer_50 |2026-01-18 07:35:00|potencia_kw|reefer      |0.872637387603023 |1.0   |
+|reefer_50 |2026-01-18 08:00:00|potencia_kw|reefer      |0.872637387603023 |1.0   |
+|reefer_50 |2026-01-18 07:50:00|potencia_kw|reefer      |0.872637387603023 |1.0   |
+|reefer_50 |2026-01-18 08:35:00|potencia_kw|reefer      |0.8720003561530367|1.0   |
++----------+-------------------+-----------+------------+------------------+------+
+only showing top 8 rows
+-- Datos nuevos vs. realidad --
+                 Predijo FALLA   Predijo NORMAL
+  Real FALLA     TP =        0   FN =       72
+  Real NORMAL    FP =      324   TN =   92,052
+  exactitud = 0.9957 | precision = 0.0000 | recall = 0.0000 | f1 = 0.0000 | pr_auc = 0.0007
+  Referencia en test al entrenar: {'exactitud': 0.9908, 'precision': 0.4042, 'recall': 0.7173, 'f1': 0.5171, 'roc_auc': 0.9849, 'pr_auc': 0.4117}
++------------+--------+-------+-------------+
+|entidad_tipo|ventanas|alertas|fallas_reales|
++------------+--------+-------+-------------+
+|      reefer|   86400|    324|           72|
+|     bascula|     288|      0|            0|
+|        faja|    1440|      0|            0|
+|   operacion|     288|      0|            0|
+| alimentador|    2304|      0|            0|
+|       buque|     288|      0|            0|
+|    ambiente|    1440|      0|            0|
++------------+--------+-------+-------------+
+Resultados en /data/predictions/resultados.parquet
+[resultados] /data/resultados/05_inferencia.json
+== 05_inferencia_batch terminado en 63 s ==

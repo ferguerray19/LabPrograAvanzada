@@ -1,0 +1,197 @@
+{
+  "columnas": [
+    "z_prom",
+    "desv_z",
+    "rango_z",
+    "delta_z",
+    "frac_confiable"
+  ],
+  "varianza": [
+    0.42493959292265415,
+    0.27747335404891854,
+    0.19973126339109556,
+    0.09429321966769594,
+    0.0035625699696357144
+  ],
+  "acumulada": [
+    0.42493959292265415,
+    0.7024129469715727,
+    0.9021442103626683,
+    0.9964374300303642,
+    0.9999999999999999
+  ],
+  "cargas": {
+    "z_prom": [
+      -0.3598,
+      0.5861,
+      -0.002
+    ],
+    "desv_z": [
+      -0.6553,
+      -0.2254,
+      -0.0259
+    ],
+    "rango_z": [
+      -0.652,
+      -0.2354,
+      -0.0251
+    ],
+    "delta_z": [
+      -0.1227,
+      0.7414,
+      0.0162
+    ],
+    "frac_confiable": [
+      -0.0321,
+      -0.0226,
+      0.9992
+    ]
+  },
+  "barrido": [
+    {
+      "k": 2,
+      "wcss": 1690406.6956851052,
+      "silhouette": 0.5482263811026813
+    },
+    {
+      "k": 3,
+      "wcss": 1264717.681329472,
+      "silhouette": 0.559897489536347
+    },
+    {
+      "k": 4,
+      "wcss": 1113124.2722448125,
+      "silhouette": 0.6001336536053276
+    },
+    {
+      "k": 5,
+      "wcss": 1008453.4972990649,
+      "silhouette": 0.46780135444892595
+    },
+    {
+      "k": 6,
+      "wcss": 362305.8606729325,
+      "silhouette": 0.7244397424080631
+    },
+    {
+      "k": 7,
+      "wcss": 268356.7863932748,
+      "silhouette": 0.7416206762730186
+    },
+    {
+      "k": 8,
+      "wcss": 232432.9580146685,
+      "silhouette": 0.7272659504869786
+    }
+  ],
+  "k": 7,
+  "tamanos": [
+    39850,
+    274062,
+    29780,
+    41063,
+    121822,
+    1146,
+    54618
+  ],
+  "regimenes": [
+    {
+      "cluster": 0,
+      "lecturas": 39850,
+      "z_prom": 2.08,
+      "desv_z": 0.016,
+      "rango_z": 0.037,
+      "delta_z": 1.324,
+      "frac_confiable": 1.0,
+      "tasa_falla": 0.0143,
+      "nombre": "salto hacia arriba (queda sobre su nivel habitual)",
+      "tipo_dominante": "reefer"
+    },
+    {
+      "cluster": 1,
+      "lecturas": 274062,
+      "z_prom": -0.456,
+      "desv_z": 0.014,
+      "rango_z": 0.032,
+      "delta_z": -0.028,
+      "frac_confiable": 1.0,
+      "tasa_falla": 0.0069,
+      "nombre": "reposo / señal estable",
+      "tipo_dominante": "reefer"
+    },
+    {
+      "cluster": 2,
+      "lecturas": 29780,
+      "z_prom": 1.21,
+      "desv_z": 1.242,
+      "rango_z": 2.539,
+      "delta_z": 1.032,
+      "frac_confiable": 1.0,
+      "tasa_falla": 0.0062,
+      "nombre": "oscilando dentro de la ventana, subiendo",
+      "tipo_dominante": "reefer"
+    },
+    {
+      "cluster": 3,
+      "lecturas": 41063,
+      "z_prom": 0.235,
+      "desv_z": 1.16,
+      "rango_z": 2.545,
+      "delta_z": -0.922,
+      "frac_confiable": 1.0,
+      "tasa_falla": 0.0014,
+      "nombre": "oscilando dentro de la ventana, bajando",
+      "tipo_dominante": "reefer"
+    },
+    {
+      "cluster": 4,
+      "lecturas": 121822,
+      "z_prom": 0.344,
+      "desv_z": 0.459,
+      "rango_z": 1.117,
+      "delta_z": 0.294,
+      "frac_confiable": 1.0,
+      "tasa_falla": 0.0067,
+      "nombre": "operación normal con variación moderada",
+      "tipo_dominante": "reefer"
+    },
+    {
+      "cluster": 5,
+      "lecturas": 1146,
+      "z_prom": 1.559,
+      "desv_z": 0.308,
+      "rango_z": 0.743,
+      "delta_z": 0.032,
+      "frac_confiable": 0.0,
+      "tasa_falla": 0.1702,
+      "nombre": "sensor degradado (lecturas no confiables)",
+      "tipo_dominante": "bascula"
+    },
+    {
+      "cluster": 6,
+      "lecturas": 54618,
+      "z_prom": -0.849,
+      "desv_z": 0.3,
+      "rango_z": 0.724,
+      "delta_z": -1.35,
+      "frac_confiable": 1.0,
+      "tasa_falla": 0.0021,
+      "nombre": "descenso respecto de la ventana anterior",
+      "tipo_dominante": "reefer"
+    }
+  ],
+  "anomalias": [
+    {
+      "anomalia": 0,
+      "lecturas": 556674,
+      "fallas_reales": 3292,
+      "tasa_falla": 0.0059
+    },
+    {
+      "anomalia": 1,
+      "lecturas": 5667,
+      "fallas_reales": 547,
+      "tasa_falla": 0.0965
+    }
+  ]
+}

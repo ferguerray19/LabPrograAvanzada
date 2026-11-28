@@ -1,0 +1,86 @@
+{
+  "version": "v2",
+  "etapas": [
+    "ImputerModel",
+    "VectorAssembler",
+    "StandardScalerModel",
+    "StringIndexerModel",
+    "OneHotEncoderModel",
+    "StringIndexerModel",
+    "OneHotEncoderModel",
+    "StringIndexerModel",
+    "OneHotEncoderModel",
+    "VectorAssembler",
+    "RandomForestClassificationModel"
+  ],
+  "umbral": 0.8,
+  "ruta_nuevos": "/data/raw/nuevos_eventos.parquet",
+  "lecturas": 92448,
+  "alertas": 44,
+  "porcentaje_alertas": 0.00047594323295257877,
+  "referencia_test": {
+    "exactitud": 0.9925,
+    "precision": 0.4627,
+    "recall": 0.6031,
+    "f1": 0.5236,
+    "roc_auc": 0.9629,
+    "pr_auc": 0.404
+  },
+  "cm": {
+    "TP": 0,
+    "TN": 92332,
+    "FP": 44,
+    "FN": 72
+  },
+  "metricas": {
+    "exactitud": 0.9987452405676704,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "pr_auc": 0.0007399520829994395
+  },
+  "alertas_por_tipo": [
+    {
+      "entidad_tipo": "reefer",
+      "ventanas": 86400,
+      "alertas": 44,
+      "fallas_reales": 72
+    },
+    {
+      "entidad_tipo": "bascula",
+      "ventanas": 288,
+      "alertas": 0,
+      "fallas_reales": 0
+    },
+    {
+      "entidad_tipo": "faja",
+      "ventanas": 1440,
+      "alertas": 0,
+      "fallas_reales": 0
+    },
+    {
+      "entidad_tipo": "operacion",
+      "ventanas": 288,
+      "alertas": 0,
+      "fallas_reales": 0
+    },
+    {
+      "entidad_tipo": "alimentador",
+      "ventanas": 2304,
+      "alertas": 0,
+      "fallas_reales": 0
+    },
+    {
+      "entidad_tipo": "buque",
+      "ventanas": 288,
+      "alertas": 0,
+      "fallas_reales": 0
+    },
+    {
+      "entidad_tipo": "ambiente",
+      "ventanas": 1440,
+      "alertas": 0,
+      "fallas_reales": 0
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# Clúster Spark standalone de la Fase 3: 1 master + 2 workers (Spark 4.0.1).
+# Basado en el Listado A.2 del runbook. Cumple R1-R6:
+#   R1 una sola imagen · R2 NumPy · R3 /data, /models y /scripts en todos
+#   R4 mem_limit (3g) > SPARK_WORKER_MEMORY (2g) + 1 GB · R5 sin "version:" · R6 sin bitnami
+x-spark: &spark
+  build: .
+  image: proyecto-spark:4.0.1
+  volumes:
+    - ./data:/data        # datos crudos, procesados, predicciones y resultados
+    - ./models:/models    # modelos versionados
+    - ./scripts:/scripts  # código Python
+  networks:
+    - red-spark
+
+services:
+  spark-master:
+    <<: *spark
+    container_name: spark-master
+    hostname: spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    ports:
+      # 8080 lo ocupa otro proyecto en este equipo: se publica en 8090 (runbook, sección 10).
+      - "${PUERTO_MASTER_UI:-8090}:8080"   # interfaz web del master
+      - "4040:4040"                        # interfaz de la aplicación en ejecución (DAG, stages)
+    mem_limit: 3g
+
+  spark-worker-1:
+    <<: *spark
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "2g"
+    depends_on:
+      - spark-master
+    mem_limit: 3g
+
+  spark-worker-2:
+    <<: *spark
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077
+    environment:
+      SPARK_WORKER_CORES: "2"
+      SPARK_WORKER_MEMORY: "2g"
+    depends_on:
+      - spark-master
+    mem_limit: 3g
+
+networks:
+  red-spark:
+    driver: bridge

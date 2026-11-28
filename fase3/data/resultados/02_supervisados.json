@@ -1,0 +1,143 @@
+{
+  "train": 449884,
+  "test": 112457,
+  "modelos": {
+    "Árbol de decisión": {
+      "TP": 148,
+      "TN": 111685,
+      "FP": 1,
+      "FN": 623,
+      "exactitud": 0.9944512124634305,
+      "precision": 0.9932885906040269,
+      "recall": 0.191958495460441,
+      "f1": 0.3217391304347826,
+      "roc_auc": 0.7435243164706277,
+      "pr_auc": 0.5038842425969899,
+      "pr_auc_TRAIN": 0.49494912831413396
+    },
+    "Random Forest": {
+      "TP": 108,
+      "TN": 111685,
+      "FP": 1,
+      "FN": 663,
+      "exactitud": 0.994095520954676,
+      "precision": 0.9908256880733946,
+      "recall": 0.14007782101167315,
+      "f1": 0.24545454545454545,
+      "roc_auc": 0.9359922945450668,
+      "pr_auc": 0.4533634422810919,
+      "pr_auc_TRAIN": 0.43963970844957256
+    },
+    "GBT": {
+      "TP": 151,
+      "TN": 111685,
+      "FP": 1,
+      "FN": 620,
+      "exactitud": 0.9944778893265871,
+      "precision": 0.993421052631579,
+      "recall": 0.19584954604409857,
+      "f1": 0.3271939328277356,
+      "roc_auc": 0.9642840395157324,
+      "pr_auc": 0.540987357821225,
+      "pr_auc_TRAIN": 0.5246192884047992
+    }
+  },
+  "linea_base": {
+    "TP": 0,
+    "TN": 111686,
+    "FP": 0,
+    "FN": 771,
+    "exactitud": 0.9931440461687578,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+  },
+  "importancias": [
+    {
+      "feature": "z_prom",
+      "importancia": 0.2030336265142873
+    },
+    {
+      "feature": "n_lecturas",
+      "importancia": 0.13945677509922652
+    },
+    {
+      "feature": "entidad_tipo_ohe_faja",
+      "importancia": 0.08261098718813135
+    },
+    {
+      "feature": "peor_calidad_ohe_deriva",
+      "importancia": 0.07119790989498867
+    },
+    {
+      "feature": "desv_z",
+      "importancia": 0.05688732109077795
+    },
+    {
+      "feature": "variable_ohe_temperatura_c",
+      "importancia": 0.04756166105454598
+    },
+    {
+      "feature": "peor_calidad_ohe_pegado",
+      "importancia": 0.043831734970745266
+    },
+    {
+      "feature": "alimentador_id_ohe_2",
+      "importancia": 0.03761662740398133
+    },
+    {
+      "feature": "rango_z",
+      "importancia": 0.03687587614108882
+    },
+    {
+      "feature": "variable_ohe_potencia_kw",
+      "importancia": 0.030928269498907555
+    },
+    {
+      "feature": "peor_calidad_ohe_ok",
+      "importancia": 0.030555391063882383
+    },
+    {
+      "feature": "delta_z",
+      "importancia": 0.029507324021834085
+    }
+  ],
+  "curva": [
+    {
+      "maxDepth": 2,
+      "train": 0.30265481834119345,
+      "test": 0.3140016554729332,
+      "brecha": -0.011346837131739729
+    },
+    {
+      "maxDepth": 4,
+      "train": 0.4180694605973539,
+      "test": 0.4413499806690008,
+      "brecha": -0.023280520071646882
+    },
+    {
+      "maxDepth": 6,
+      "train": 0.49494912831413396,
+      "test": 0.5038842425969899,
+      "brecha": -0.008935114282855983
+    },
+    {
+      "maxDepth": 10,
+      "train": 0.5592249292598376,
+      "test": 0.5793519735947806,
+      "brecha": -0.020127044334943056
+    },
+    {
+      "maxDepth": 15,
+      "train": 0.6334933295723725,
+      "test": 0.5972675992676553,
+      "brecha": 0.03622573030471721
+    },
+    {
+      "maxDepth": 20,
+      "train": 0.7282681062576133,
+      "test": 0.5422461889013392,
+      "brecha": 0.18602191735627405
+    }
+  ]
+}

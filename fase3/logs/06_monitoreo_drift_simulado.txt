@@ -1,0 +1,14 @@
+﻿Referencia: /data/processed/dataset_limpio.parquet
+Actual:     /data/raw/nuevos_eventos.parquet {'z_prom': ('suma', 0.5)}
+  columna             media ref  media act      PSI  estado
+  z_prom                  0.001      0.485   2.3933  CAMBIO SIGNIFICATIVO: evaluar reentrenamiento
+  desv_z                  0.288      0.281   0.0002  ESTABLE
+  rango_z                 0.654      0.632   0.0005  ESTABLE
+  delta_z                -0.000     -0.000   0.0007  ESTABLE
+  frac_confiable          0.998      1.000   0.0059  ESTABLE
+  n_lecturas              9.795      9.595   0.0193  ESTABLE
+  delta_faltante          0.006      0.000   0.0000  ESTABLE
+  hora_sin                0.001      0.000   0.0000  ESTABLE
+  hora_cos                0.000     -0.000   0.0000  ESTABLE
+[resultados] /data/resultados/06_drift_simulado.json
+== 06_monitoreo_drift terminado en 41 s ==

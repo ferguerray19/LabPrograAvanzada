@@ -1,0 +1,44 @@
+﻿Train: 449,884 filas | Test: 112,457 filas
+-- Línea base: siempre NORMAL --
+                 Predijo FALLA   Predijo NORMAL
+  Real FALLA     TP =        0   FN =      771
+  Real NORMAL    FP =        0   TN =  111,686
+  exactitud = 0.9931 | precision = 0.0000 | recall = 0.0000 | f1 = 0.0000
+-- Árbol de decisión --
+                 Predijo FALLA   Predijo NORMAL
+  Real FALLA     TP =      148   FN =      623
+  Real NORMAL    FP =        1   TN =  111,685
+  exactitud = 0.9945 | precision = 0.9933 | recall = 0.1920 | f1 = 0.3217 | roc_auc = 0.7435 | pr_auc = 0.5039 | pr_auc_TRAIN = 0.4949
+-- Random Forest --
+                 Predijo FALLA   Predijo NORMAL
+  Real FALLA     TP =      108   FN =      663
+  Real NORMAL    FP =        1   TN =  111,685
+  exactitud = 0.9941 | precision = 0.9908 | recall = 0.1401 | f1 = 0.2455 | roc_auc = 0.9360 | pr_auc = 0.4534 | pr_auc_TRAIN = 0.4396
+-- GBT --
+                 Predijo FALLA   Predijo NORMAL
+  Real FALLA     TP =      151   FN =      620
+  Real NORMAL    FP =        1   TN =  111,685
+  exactitud = 0.9945 | precision = 0.9934 | recall = 0.1958 | f1 = 0.3272 | roc_auc = 0.9643 | pr_auc = 0.5410 | pr_auc_TRAIN = 0.5246
+=== Importancia de variables (Random Forest) ===
+  z_prom                             0.2030
+  n_lecturas                         0.1395
+  entidad_tipo_ohe_faja              0.0826
+  peor_calidad_ohe_deriva            0.0712
+  desv_z                             0.0569
+  variable_ohe_temperatura_c         0.0476
+  peor_calidad_ohe_pegado            0.0438
+  alimentador_id_ohe_2               0.0376
+  rango_z                            0.0369
+  variable_ohe_potencia_kw           0.0309
+  peor_calidad_ohe_ok                0.0306
+  delta_z                            0.0295
+=== Curva de sobreajuste: árbol con distinta profundidad ===
+  maxDepth | PR-AUC train | PR-AUC test | brecha
+         2 |       0.3027 |      0.3140 | -0.0113
+         4 |       0.4181 |      0.4413 | -0.0233
+         6 |       0.4949 |      0.5039 | -0.0089
+        10 |       0.5592 |      0.5794 | -0.0201
+        15 |       0.6335 |      0.5973 | +0.0362
+        20 |       0.7283 |      0.5422 | +0.1860
+[resultados] /data/resultados/02_supervisados.json
+== 02_modelos_supervisados terminado en 119 s ==

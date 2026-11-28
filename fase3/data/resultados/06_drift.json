@@ -1,0 +1,69 @@
+{
+  "ruta_actual": "/data/raw/nuevos_eventos.parquet",
+  "drift_simulado": {},
+  "filas": [
+    {
+      "sensor": "z_prom",
+      "media_ref": 0.00061441499401342,
+      "media_act": -0.014938463547759734,
+      "psi": 0.0023672877109292903,
+      "estado": "ESTABLE"
+    },
+    {
+      "sensor": "desv_z",
+      "media_ref": 0.2882537443408583,
+      "media_act": 0.28096276894378,
+      "psi": 0.00024140148068765486,
+      "estado": "ESTABLE"
+    },
+    {
+      "sensor": "rango_z",
+      "media_ref": 0.6542117897793758,
+      "media_act": 0.6315334633042203,
+      "psi": 0.000499896742376981,
+      "estado": "ESTABLE"
+    },
+    {
+      "sensor": "delta_z",
+      "media_ref": -0.00010418625220343149,
+      "media_act": -0.00048501621441677996,
+      "psi": 0.0006911046657488358,
+      "estado": "ESTABLE"
+    },
+    {
+      "sensor": "frac_confiable",
+      "media_ref": 0.997961734961527,
+      "media_act": 0.9999956732433368,
+      "psi": 0.005853019385163906,
+      "estado": "ESTABLE"
+    },
+    {
+      "sensor": "n_lecturas",
+      "media_ref": 9.795268351409554,
+      "media_act": 9.595037210107304,
+      "psi": 0.019275030280136496,
+      "estado": "ESTABLE"
+    },
+    {
+      "sensor": "delta_faltante",
+      "media_ref": 0.00567982772019113,
+      "media_act": 0.0,
+      "psi": 0.0,
+      "estado": "ESTABLE"
+    },
+    {
+      "sensor": "hora_sin",
+      "media_ref": 0.0010884864556206723,
+      "media_act": 3.412523523250741e-17,
+      "psi": 3.5640955450854103e-06,
+      "estado": "ESTABLE"
+    },
+    {
+      "sensor": "hora_cos",
+      "media_ref": 0.0003944120272348757,
+      "media_act": -3.0128586061132664e-17,
+      "psi": 2.025713297374145e-06,
+      "estado": "ESTABLE"
+    }
+  ]
+}

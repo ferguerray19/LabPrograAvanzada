@@ -1,0 +1,17 @@
+{
+  "lecturas": 6395323,
+  "series_linea_base": 328,
+  "fecha_corte": "2026-01-18",
+  "ventana": "5 minutes",
+  "ventanas_total": 654789,
+  "ventanas_entrenamiento": 562341,
+  "fallas_entrenamiento": 3839,
+  "ventanas_nuevas": 92448,
+  "fallas_nuevas": 72,
+  "nulos": {
+    "z_prom": 2868,
+    "desv_z": 2848,
+    "rango_z": 2868,
+    "delta_z": 3194
+  }
+}
