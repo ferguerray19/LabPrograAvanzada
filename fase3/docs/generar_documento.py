@@ -5,7 +5,7 @@ Lee las cifras de data/resultados/*.json y las figuras de docs/figuras/*.png.
 Si algo aún no existe, escribe "(pendiente: ...)" en vez de inventar números.
 
 Ejecutar (no hay Python en Windows):
-  docker run --rm -u root -v C:\\pa\\grupo_XX:/p --entrypoint bash proyecto-spark:4.0.1 \
+  docker run --rm -u root -v C:\\pa\\grupo_XX:/p --entrypoint bash lab-spark:4.0.1 \
       -c "pip install -q python-docx && python3 /p/docs/generar_documento.py"
 """
 import datetime
@@ -370,8 +370,10 @@ T(["Tema", "Runbook", "Nuestro proyecto", "Justificación"], [
      "PowerShell 5.1 no los comprime (límite de 260 caracteres)."],
     ["Datos nuevos", "re-simular o separar los más recientes", "se separa el **18-01**",
      "Alternativa explícita de E6.1. Es un corte temporal real: el modelo nunca ve ese día."],
-    ["Driver", "spark-submit en el master", "igual, con `spark.driver.memory` 1536m",
-     "Fijado en `spark-defaults.conf` para que el CrossValidator no se quede sin memoria."],
+    ["Clúster", "imagen de ejemplo `proyecto-spark`", "el **mismo de la Fase 2**: proyecto `sitio3-fase2`, imagen `lab-spark:4.0.1`",
+     "E1 pide reutilizar el clúster de la Fase 2; el nombre del listado A.2 es solo un ejemplo, no un requisito."],
+    ["Driver", "spark-submit en el master", "igual, con 1536m de memoria para el driver y los executors",
+     "Se pasa en `Invoke-Spark` (`--driver-memory`, `spark.executor.memory`) para que el CrossValidator no se quede sin memoria."],
     ["Malla del CrossValidator", "`maxDepth` ∈ {5, 8, 10}", "`maxDepth` ∈ {**8, 12, 15**}",
      "Nuestra curva de sobreajuste (E3) muestra que el PR-AUC de test sigue subiendo hasta 10–15 y la "
      "brecha recién aparece en 15. Con {5, 8, 10} buscaríamos donde el modelo todavía no rinde. Detalle en E4."],
@@ -499,8 +501,9 @@ DEFENSA("Docker en Windows no es nativo: corre en una VM Linux (WSL 2), y sus l�
 H(2, "E1 · Clúster para la Fase 3")
 P("**Qué pide el runbook.** Reutilizar el clúster de la Fase 2 cumpliendo seis requisitos (tabla E1.1).")
 T(["#", "Requisito", "Cómo lo cumplimos"], [
-    ["R1", "Misma imagen en master y workers", "Ancla YAML `x-spark` con `image: proyecto-spark:4.0.1` para los tres servicios"],
-    ["R2", "NumPy en la imagen", "`pip install numpy==2.2.6` en el `Dockerfile` (MLlib lo necesita)"],
+    ["R1", "Misma imagen en master y workers", "Ancla YAML `x-spark` con `image: lab-spark:4.0.1` (la imagen de la Fase 2) "
+     "para los tres servicios, en el mismo proyecto Compose `sitio3-fase2`"],
+    ["R2", "NumPy en la imagen", "La imagen de la Fase 2 ya trae NumPy 2.2.6 (llega con pandas); se comprueba en el master y en los workers"],
     ["R3", "`./data`, `./models`, `./scripts` montados igual en todos", "Volúmenes `/data`, `/models`, `/scripts` en el ancla común"],
     ["R4", "`mem_limit` > `SPARK_WORKER_MEMORY` + 1 GB", "`mem_limit: 3g` con `SPARK_WORKER_MEMORY: 2g`"],
     ["R5", "Sin `version:` en el YAML", "No existe esa línea"],
@@ -1100,7 +1103,7 @@ pregunta("Cgroups", "¿Cómo limita Docker la memoria de un worker?", [
     "comprobamos en el lab Docker: `OOMKilled=true ExitCode=137` con un límite de 100 MiB. Por eso en la Fase 3 "
     "`mem_limit` (3 GB) deja más de 1 GB de holgura sobre `SPARK_WORKER_MEMORY` (2 GB): la JVM usa memoria fuera del heap."])
 pregunta("DNS", "¿Cómo encuentra el worker al master?", [
-    "Por el **DNS interno de Compose**: dentro de la red `red-spark`, el nombre del servicio `spark-master` "
+    "Por el **DNS interno de Compose**: dentro de la red `lab` del proyecto `sitio3-fase2`, el nombre del servicio `spark-master` "
     "resuelve a la IP de ese contenedor. Por eso los workers usan `spark://spark-master:7077` y no una IP. Dentro "
     "de un contenedor, `localhost` es el propio contenedor, no el PC."])
 pregunta("Py4J", "¿Dónde se ejecuta nuestro código PySpark?", [

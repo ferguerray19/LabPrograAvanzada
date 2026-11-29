@@ -26,7 +26,8 @@ El informe con la arquitectura, las métricas y las decisiones está en `informe
 
 ```
 C:\pa\grupo_XX\
-├── docker-compose.yml · Dockerfile · spark-defaults.conf   clúster Spark 4.0.1 (1 master + 2 workers)
+├── docker-compose.yml · Dockerfile · spark-defaults.conf   clúster Spark 4.0.1 (1 master + 2 workers):
+│                              el mismo de la Fase 2, proyecto "sitio3-fase2" e imagen lab-spark:4.0.1
 ├── fase3.ps1                  atajos de PowerShell: Invoke-Spark, Invoke-Etapa, Invoke-Todo
 ├── scripts\                   montado en /scripts
 │   ├── comun.py               ficha del dataset (Parte A) y funciones comunes (Parte B)
@@ -64,7 +65,8 @@ Todos los comandos son de PowerShell y se ejecutan desde `C:\pa\grupo_XX`.
 
 ```powershell
 docker compose config --quiet            # sin salida = YAML válido
-docker compose up -d --build             # la primera vez construye la imagen
+docker compose up -d --build             # la primera vez construye lab-spark:4.0.1 (la imagen de la Fase 2)
+docker compose ls                        # el stack aparece como sitio3-fase2, igual que en la Fase 2
 docker compose ps                        # spark-master, spark-worker-1 y spark-worker-2 en Up
 Start-Process http://localhost:8090      # UI del master: 2 workers ALIVE
 docker compose exec spark-master python3 -c "import numpy; print(numpy.__version__)"
@@ -155,7 +157,8 @@ docker compose down
 | Síntoma | Causa y solución |
 |---|---|
 | `port is already allocated` en 8080/8090/4040 | Otro programa usa el puerto. Cambiar `PUERTO_MASTER_UI` o cerrar el otro contenedor (`docker ps`). |
-| `Conflict. The container name "/spark-master" is already in use` | Quedó el clúster de la Fase 2. `cd fase2; docker compose down`. |
+| `Conflict. The container name "/spark-master" is already in use` | Quedó encendido el clúster con la configuración de la Fase 2 (Jupyter incluido). Ambos usan el proyecto `sitio3-fase2` y los mismos nombres: `cd fase2; docker compose down` y volver a levantar aquí. |
+| `Found orphan containers ([jupyter ...])` | Aviso normal: la Fase 2 y la Fase 3 comparten el proyecto `sitio3-fase2`, pero la Fase 3 no usa Jupyter. No requiere acción. |
 | Contenedor `Exited (137)` | Superó `mem_limit`. `docker inspect spark-worker-1 --format "{{.State.OOMKilled}}"`. |
 | Traza `Block broadcast_N does not exist` en el log | Aviso de la limpieza asíncrona de Spark. El job continúa; no requiere acción. |
 | `path ... already exists` al guardar un modelo | Esa versión ya existe; el script usa `overwrite()`. Para una versión nueva, pasar `v2`. |

@@ -1,16 +1,25 @@
 # Clúster Spark standalone de la Fase 3: 1 master + 2 workers (Spark 4.0.1).
-# Basado en el Listado A.2 del runbook. Cumple R1-R6:
-#   R1 una sola imagen · R2 NumPy · R3 /data, /models y /scripts en todos
+# Es el MISMO clúster de la Fase 2 (runbook E1: "reutiliza el clúster de tu Fase 2 sin
+# cambiar de versión"): mismo nombre de proyecto (sitio3-fase2), misma imagen
+# (lab-spark:4.0.1, construida con el mismo Dockerfile) y misma red.
+# Requisitos del runbook (tabla E1.1):
+#   R1 una sola imagen · R2 NumPy (2.2.6, viene en la imagen) · R3 /data, /models y /scripts en todos
 #   R4 mem_limit (3g) > SPARK_WORKER_MEMORY (2g) + 1 GB · R5 sin "version:" · R6 sin bitnami
+name: sitio3-fase2
+
 x-spark: &spark
-  build: .
-  image: proyecto-spark:4.0.1
+  build:
+    context: .
+    args:
+      SPARK_VERSION: 4.0.1
+  image: lab-spark:4.0.1
   volumes:
     - ./data:/data        # datos crudos, procesados, predicciones y resultados
     - ./models:/models    # modelos versionados
     - ./scripts:/scripts  # código Python
+    - spark-events:/tmp/spark-events   # registro de eventos (History Server de la Fase 2)
   networks:
-    - red-spark
+    - lab
 
 services:
   spark-master:
@@ -49,5 +58,8 @@ services:
     mem_limit: 3g
 
 networks:
-  red-spark:
+  lab:
     driver: bridge
+
+volumes:
+  spark-events:

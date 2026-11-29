@@ -32,7 +32,7 @@ Todas las cifras salen de las ejecuciones del 28-11-2026 (`logs\`, `data\resulta
 | **DNS de Compose** | Los servicios se encuentran por nombre (`spark-master`, `ingestor-tcp`), nunca por IP; dentro de un contenedor `localhost` es el propio contenedor. | `spark://spark-master:7077`, `TCP_HOST=ingestor-tcp`. |
 | **Py4J** | El código Python solo arma el plan y lo envía a la JVM por Py4J. Las UDF de Python obligan a serializar cada fila entre JVM y Python, así que se usan solo donde no hay alternativa (distancia al centroide con NumPy). | `04_no_supervisado.py`. |
 | **DAG** | Las transformaciones son perezosas; cada acción lanza un job; los stages se cortan en cada shuffle. `cache()` evita recalcular lo que se usa varias veces (ventanas, train/test). | UI :4040 durante cada `spark-submit`. |
-| **Versión** | Se mantiene **Spark 4.0.1** de la Fase 2 (el runbook lo permite) con una sola imagen para master y workers y NumPy 2.2.6. | `Dockerfile`, E1: 2 workers ALIVE, NumPy en todos. |
+| **Versión** | Se reutiliza el clúster de la Fase 2 sin cambiarlo (el runbook lo permite): proyecto Compose `sitio3-fase2`, imagen `lab-spark:4.0.1` (Spark 4.0.1, NumPy 2.2.6) y el mismo `Dockerfile`, una sola imagen para master y workers. | `Dockerfile`, E1: 2 workers ALIVE, NumPy en todos. |
 
 ## 2. Ficha del dataset
 
@@ -164,4 +164,4 @@ v2 reduce mucho las falsas alarmas, pero **no gana en PR-AUC de test**, la métr
 
 ## 8. Reproducibilidad
 
-`README.md`, sección 3. Semilla 42 en todas las divisiones y modelos. Imagen `proyecto-spark:4.0.1` (Spark 4.0.1, Python 3.10, NumPy 2.2.6). Tiempos medidos en Windows 11 + Docker Desktop (8 CPU, 15,5 GB para WSL), con 2 workers × 2 cores × 2 GB: 00 = 57 s, 01 = 71 s, 02 = 119 s, 03 = 382 s, 04 = 114 s, 05 = 63 s, 06 = 40 s.
+`README.md`, sección 3. Semilla 42 en todas las divisiones y modelos. Imagen `lab-spark:4.0.1` de la Fase 2 (Spark 4.0.1, Python 3.10, NumPy 2.2.6), proyecto Compose `sitio3-fase2`. Se verificó que entrenar y predecir con esta imagen reproduce exactamente las mismas cifras. Tiempos medidos en Windows 11 + Docker Desktop (8 CPU, 15,5 GB para WSL), con 2 workers × 2 cores × 2 GB: 00 = 57 s, 01 = 71 s, 02 = 119 s, 03 = 382 s, 04 = 114 s, 05 = 63 s, 06 = 40 s.

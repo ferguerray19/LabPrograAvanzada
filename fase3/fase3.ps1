@@ -6,7 +6,10 @@
 #   Invoke-Todo                                    # 00 a 07 en orden
 
 function Invoke-Spark {
-    docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 @args
+    # Memoria: cada worker ofrece 2 GB y su contenedor tiene 3 GB (R4); el driver corre en el master.
+    # --py-files reparte comun.py a los executors (la imagen de la Fase 2 no tiene /scripts en el PYTHONPATH).
+    docker compose exec -T spark-master /opt/spark/bin/spark-submit --master spark://spark-master:7077 `
+        --driver-memory 1536m --conf spark.executor.memory=1536m --py-files /scripts/comun.py @args
 }
 
 function Invoke-Etapa {

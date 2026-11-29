@@ -1,0 +1,10 @@
+# El Dockerfile solo copia spark-defaults.conf: no hace falta enviar datos ni modelos al build.
+data
+models
+logs
+docs
+fase1
+fase2
+scripts
+*.md
+*.zip

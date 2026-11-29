@@ -10,13 +10,13 @@
     {
       "sensor": "z_prom",
       "media_ref": 0.0006144149940134203,
-      "media_act": 0.4850615364522419,
+      "media_act": 0.4850615364522418,
       "psi": 2.393340466557738,
       "estado": "CAMBIO SIGNIFICATIVO: evaluar reentrenamiento"
     },
     {
       "sensor": "desv_z",
-      "media_ref": 0.2882537443408583,
+      "media_ref": 0.28825374434085826,
       "media_act": 0.28096276894378,
       "psi": 0.00024140148068765486,
       "estado": "ESTABLE"
@@ -24,14 +24,14 @@
     {
       "sensor": "rango_z",
       "media_ref": 0.6542117897793758,
-      "media_act": 0.6315334633042203,
+      "media_act": 0.6315334633042204,
       "psi": 0.000499896742376981,
       "estado": "ESTABLE"
     },
     {
       "sensor": "delta_z",
       "media_ref": -0.00010418625220343149,
-      "media_act": -0.0004850162144167799,
+      "media_act": -0.0004850162144167802,
       "psi": 0.0006911046657488358,
       "estado": "ESTABLE"
     },
@@ -59,14 +59,14 @@
     {
       "sensor": "hora_sin",
       "media_ref": 0.0010884864556206723,
-      "media_act": 3.4067591254074116e-17,
+      "media_act": 3.412523523250741e-17,
       "psi": 3.5640955450854103e-06,
       "estado": "ESTABLE"
     },
     {
       "sensor": "hora_cos",
       "media_ref": 0.0003944120272348757,
-      "media_act": -3.009015674217714e-17,
+      "media_act": -2.997486878531056e-17,
       "psi": 2.025713297374145e-06,
       "estado": "ESTABLE"
     }
