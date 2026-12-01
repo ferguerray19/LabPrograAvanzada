@@ -8,7 +8,7 @@ Proyecto Terminal Puerto Coquimbo, Sitio 3. Este repositorio reúne el simulador
 | Docker y receptor TCP | `Dockerfile`, `docker-compose.yml`, `lab/` en la raíz | `docs/Informe_Lab2_Docker.pdf`, `lab/evidencias/` |
 | Fase 2: PySpark | [Notebook principal](lab_fs2/fase2_pyspark.ipynb), [instrucciones](lab_fs2/README.md) | Capturas, métricas y Parquet en `lab_fs2/` |
 | Fase 3: laboratorio 11 | [Notebook de características](lab_fs2/fase3_lab11_feature_engineering.ipynb) | `lab_fs2/salida_fase3/` y `docs/Informe_Lab11.pdf` |
-| Fase 3: runbook final (labs 12 a 15) y defensa | [`fase3/`](fase3/README.md): clúster, scripts 00 a 07 y modelos v1/v2 | [Informe final](fase3/informe_final.md), [documento explicativo](fase3/docs/Explicacion_Fase3_Runbook.docx), [`entregas/entrega_final_lab_PA.zip`](entregas/entrega_final_lab_PA.zip) |
+| Fase 3: runbook final (labs 12 a 15) y defensa | [`fase3/`](fase3/README.md): clúster, scripts 00 a 07 y modelos v1/v2 | [Informe final](fase3/informe_final.md), [documento explicativo](fase3/docs/Explicacion_Fase3_Runbook.docx), [`entregas/grupo_los_dockers_entregafinal.zip`](entregas/grupo_los_dockers_entregafinal.zip) |
 
 ## Ejecutar PySpark y laboratorio 11
 

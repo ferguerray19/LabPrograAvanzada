@@ -168,12 +168,12 @@ docker compose down
 ## 7. Entrega
 
 ```powershell
-tar.exe -a -c -f ..\entrega_final_lab_PA.zip --exclude=__pycache__ --exclude=*.crc --exclude=*.jsonl README.md informe_final.md docker-compose.yml Dockerfile spark-defaults.conf fase3.ps1 fase1 fase2 scripts models data/muestra data/resultados data/figuras logs docs
-tar.exe -tf ..\entrega_final_lab_PA.zip
+tar.exe -a -c -f ..\grupo_los_dockers_entregafinal.zip --exclude=__pycache__ .dockerignore README.md informe_final.pdf informe_final.md docker-compose.yml Dockerfile spark-defaults.conf fase3.ps1 fase1 fase2 scripts models data/muestra data/figuras data/resultados docs logs
+tar.exe -tf ..\grupo_los_dockers_entregafinal.zip
 ```
 
 Los integrantes agregan su nombre en la cabecera de este README, en `informe_final.md` y en la portada del Word (`docs\generar_documento.py`, variable de integrantes) y vuelven a generar el .zip con el comando anterior.
 
 ## 8. En GitHub
 
-Este proyecto está en `LabPrograAvanzada/fase3/`. Allí no se repiten `fase1\` ni `fase2\`: en el repositorio son la raíz (`src/`, `lab/`, `bench/`) y `lab_fs2/`. Tampoco se versionan los datos regenerables (`data\fase2`, `data\processed`, `data\raw`, `data\predictions`): se obtienen copiando `lab_fs2/salida_fase2/telemetria_limpia.parquet` a `data\fase2\` y ejecutando `Invoke-Todo`. El .zip de entrega está en `LabPrograAvanzada/entregas/entrega_final_lab_PA.zip`.
+Este proyecto está en `LabPrograAvanzada/fase3/`. Allí no se repiten `fase1\` ni `fase2\`: en el repositorio son la raíz (`src/`, `lab/`, `bench/`) y `lab_fs2/`. Tampoco se versionan los datos regenerables (`data\fase2`, `data\processed`, `data\raw`, `data\predictions`): se obtienen copiando `lab_fs2/salida_fase2/telemetria_limpia.parquet` a `data\fase2\` y ejecutando `Invoke-Todo`. El .zip de entrega está en `LabPrograAvanzada/entregas/grupo_los_dockers_entregafinal.zip`.
