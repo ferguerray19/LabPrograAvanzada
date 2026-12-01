@@ -1,7 +1,7 @@
 # Proyecto Transversal · Terminal Puerto Coquimbo, Sitio 3
 
 **Programación Avanzada · Ingeniería en Computación · Universidad de La Serena**
-**Grupo [XX]** · Integrantes: [Integrante 1], [Integrante 2], [Integrante 3], [Integrante 4], [Integrante 5]
+**Grupo Los Dockers** · Integrantes: Felipe Segura, Fernando Guerra, Benjamin Molina, Ignacio Araya, Gabriel Muñoz, Leandro González
 
 Sistema completo para detectar fallas en los equipos del Sitio 3 a partir de su telemetría:
 

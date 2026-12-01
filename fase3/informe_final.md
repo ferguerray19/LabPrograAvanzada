@@ -2,7 +2,7 @@
 
 **Terminal Puerto Coquimbo, Sitio 3 · Detección de fallas en equipos a partir de telemetría**
 Programación Avanzada · Ingeniería en Computación · Universidad de La Serena
-**Grupo [XX]** · Leandro González Martínez, [Integrante 2], [Integrante 3], [Integrante 4], [Integrante 5] · Noviembre 2026
+**Grupo Los Dockers** · Integrantes: Felipe Segura, Fernando Guerra, Benjamin Molina, Ignacio Araya, Gabriel Muñoz, Leandro González
 
 Todas las cifras salen de las ejecuciones del 28-11-2026 (`logs\`, `data\resultados\*.json`) y de las evidencias de las Fases 1 y 2. Las figuras están en `data\figuras\`.
 
